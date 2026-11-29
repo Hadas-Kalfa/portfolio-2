@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hadas Kalfa, Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon/favicon.png" />
 <meta name="description" content="Hadas Kalfa, Product Designer. I design products people come back to, turning ambiguous problems into interfaces that move real business metrics." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +33,7 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--paper);
+    background:#00164A;
     color:var(--ink);
     font-family:var(--font-body);
     font-weight:400;
@@ -89,18 +91,18 @@
   .wrap-work{max-width:var(--max);margin:0 auto;padding:0 24px;}
 
   /* nav */
-  .nav{position:sticky;top:0;z-index:50;background:rgba(247,246,243,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(0,22,74,0.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(247,246,243,.14);}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
-  .brand{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-0.01em;}
-  .nav-links{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500;color:var(--secondary);}
+  .brand{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#FFFFFF;}
+  .nav-links{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500;color:#FD7F41;}
   .nav-links a{transition:color .18s ease;position:relative;}
-  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover{color:#FFFFFF;}
   .nav-links a.cta{color:var(--accent);}
   .dot{width:5px;height:5px;border-radius:50%;background:var(--good);display:inline-block;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(29,122,87,.5);animation:pulse 2.6s infinite;flex-shrink:0;}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29,122,87,.45);}70%{box-shadow:0 0 0 6px rgba(29,122,87,0);}100%{box-shadow:0 0 0 0 rgba(29,122,87,0);}}
 
   /* hero */
-  .hero{padding:96px 0 100px;position:relative;overflow:hidden;background:#00164A;}
+  .hero{padding:48px 0 100px;position:relative;overflow:hidden;background:#00164A;}
   .hero-glow{position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:820px;height:520px;background:radial-gradient(circle,rgba(0,18,214,0.08),transparent 70%);pointer-events:none;z-index:0;}
   .hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;
     background-image:linear-gradient(to right, rgba(29,29,31,0.035) 1px, transparent 1px),linear-gradient(to bottom, rgba(29,29,31,0.035) 1px, transparent 1px);
@@ -116,41 +118,29 @@
   .subline b{font-weight:600;color:#FFFFFF;}
   .meta{margin-top:36px;font-size:13px;font-weight:500;color:var(--muted);display:flex;gap:22px;flex-wrap:wrap;letter-spacing:0.02em;}
 
-  /* figma hero headline: "I make complicated feel obvious." */
-  .fig-headline{font-family:var(--font-body);font-weight:600;color:#FFFFFF;font-size:clamp(30px,6.2vw,69px);line-height:1.08;letter-spacing:-0.01em;margin:22px 0 0;display:flex;flex-direction:column;gap:0.22em;align-items:flex-start;max-width:none;}
-  .fig-row{display:flex;align-items:center;gap:0.18em;flex-wrap:wrap;}
-  .fig-col{display:flex;flex-direction:column;gap:0.22em;}
-  .fig-headline img{display:block;}
+  /* figma hero headline: "I make complicated feel obvious." — flattened icon assets, real text */
+  .fig-headline{font-family:var(--font-body);font-weight:600;color:#FFFFFF;font-size:clamp(30px,11.3568vw,126.39px);line-height:0;letter-spacing:-0.01em;margin:0 auto;display:flex;flex-direction:column;gap:0.3503em;align-items:flex-start;max-width:1175.98px;width:100%;}
+  .hero-eyebrow{margin:0 0 22px;text-align:center;color:#FFFFFF;font-size:clamp(16px,2vw,20px);}
+  .hero-tagline{margin:22px 0 0;text-align:center;color:#FD7F41;font-size:clamp(15px,1.8vw,18px);font-weight:500;}
+  .fig-row{display:flex;align-items:center;gap:0.1742em;flex-wrap:nowrap;line-height:0;}
+  .fig-col{display:flex;flex-direction:column;gap:0.3503em;max-width:1009.29px;width:100%;text-align:justify;align-items:flex-end;}
+  .fig-icon{position:relative;flex:none;overflow:hidden;display:block;}
+  .fig-icon img{position:absolute;max-width:none;display:block;}
 
-  .fig-arrow{flex:none;width:1.5em;height:0.92em;}
-  .fig-arrow img{width:100%;height:100%;transform:rotate(180deg);}
+  .fig-arrow{width:1.504em;height:0.898em;}
+  .fig-arrow img{width:1.698em;height:1.114em;left:-0.0943em;top:-0.0719em;}
 
-  .fig-toggle{position:relative;flex:none;width:1.95em;height:0.9em;border-radius:999px;background:#FEFBF8;box-shadow:0 0.06em 0.19em rgba(0,0,0,.18);}
-  .fig-toggle-knob{position:absolute;top:50%;right:0.07em;transform:translateY(-50%);width:0.86em;height:0.86em;border-radius:999px;background:linear-gradient(135deg,#3F68FE 8%,#FF8C42 85%);box-shadow:0 0.06em 0.1em rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;}
-  .fig-toggle-face{position:relative;width:0.68em;height:0.68em;border-radius:999px;background:#fff;box-shadow:0 0.06em 0.09em rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;}
-  .fig-toggle-face img{position:absolute;width:54%;height:54%;}
-  .fig-toggle-dot{position:absolute;top:-0.04em;right:-0.04em;width:0.22em;height:0.22em;border-radius:999px;background:#fff;box-shadow:0 0.05em 0.14em rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;}
-  .fig-toggle-dot i{width:60%;height:60%;border-radius:999px;background:#FD7F41;display:block;}
+  .fig-toggle{width:1.954em;height:0.898em;}
+  .fig-toggle img{width:2.326em;height:1.258em;left:-0.1841em;top:-0.1178em;}
 
-  .fig-cluster-left{position:relative;flex:none;width:1.79em;height:2.2em;margin-right:-0.15em;}
-  .fig-dot-grad{position:absolute;left:0;top:0;width:0.93em;height:0.93em;border-radius:999px;overflow:hidden;}
-  .fig-dot-grad img{width:100%;height:100%;}
-  .fig-dot-badge{position:absolute;left:0.27em;top:0.27em;width:0.38em;height:0.38em;border-radius:999px;background:#fff;box-shadow:0 0.06em 0.19em rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;}
-  .fig-dot-badge i{width:66%;height:66%;border-radius:999px;background:#3F68FE;display:block;}
-  .fig-connector{position:absolute;left:0.42em;top:0.78em;width:0.95em;height:0.96em;}
-  .fig-connector img{width:100%;height:100%;}
-  .fig-play-dot{position:absolute;left:1.13em;top:1.42em;width:0.66em;height:0.67em;}
-  .fig-play-dot img{width:100%;height:100%;}
+  .fig-dashed{width:1.832em;height:2.107em;margin-right:-0.714em;}
+  .fig-dashed img{width:100%;height:100%;left:0;top:0;}
 
-  .fig-venn{position:relative;flex:none;width:1.41em;height:0.9em;}
-  .fig-venn img{position:absolute;top:0;width:0.9em;height:0.9em;}
-  .fig-venn img.c1{left:0;}
-  .fig-venn img.c2{left:0.51em;}
-  .fig-venn .pill{position:absolute;left:0.25em;top:0.19em;width:0.94em;height:0.51em;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:0 0.06em 0.06em rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;}
-  .fig-venn .pill img{position:static;width:0.48em;height:0.4em;}
+  .fig-cmd-toggle{width:1.410em;height:0.903em;}
+  .fig-cmd-toggle img{width:100%;height:100%;left:0;top:0;}
 
-  .fig-end-arrow{flex:none;width:0.92em;height:0.9em;}
-  .fig-end-arrow img{width:100%;height:100%;transform:rotate(-90deg);}
+  .fig-check{width:0.921em;height:0.898em;}
+  .fig-check img{width:1.132em;height:1.114em;left:-0.1033em;top:-0.0674em;}
 
   /* reveal animation */
   .rise{opacity:0;transform:translateY(18px);}
@@ -212,7 +202,7 @@
   .strip b{font-weight:600;color:var(--ink);}
 
   /* dark signature block: testimonial + contact */
-  .dark-block{background:var(--near-black);color:var(--on-dark);position:relative;overflow:hidden;margin-top:-24px;z-index:1;}
+  .dark-block{background:#00164A;color:var(--on-dark);position:relative;overflow:hidden;margin-top:-24px;z-index:1;}
   .dark-glow{position:absolute;top:-120px;right:-100px;width:560px;height:560px;background:radial-gradient(circle,rgba(0,18,214,0.18),transparent 70%);filter:blur(10px);pointer-events:none;}
 
   .testimonial{padding:110px 0 70px;position:relative;z-index:1;text-align:center;background:var(--paper);color:var(--ink);}
@@ -249,7 +239,7 @@
   @media (max-width:720px){
     .wrap{padding:0 20px;}
     .wrap-work{padding:0 20px;}
-    .hero{padding:72px 0 64px;}
+    .hero{padding:36px 0 64px;}
     .card{padding:32px 26px;border-radius:22px;}
     .card-media{height:280px;}
     .card-body{gap:20px;}
@@ -286,43 +276,28 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
+    <p class="hero-eyebrow rise d1">Hadas Kalfa &middot; Product &amp; UX/UI Designer</p>
     <h1 class="fig-headline rise d2">
       <span class="fig-row">
-        <span class="fig-arrow" aria-hidden="true"><img src="assets/hero-figma/fd87d.svg" alt=""></span>
+        <span class="fig-icon fig-arrow" aria-hidden="true"><img src="assets/hero-figma/1fee9.png" alt=""></span>
         I make
-        <span class="fig-toggle" aria-hidden="true">
-          <span class="fig-toggle-knob">
-            <span class="fig-toggle-face">
-              <img src="assets/hero-figma/a2edb.svg" alt="">
-              <span class="fig-toggle-dot"><i></i></span>
-            </span>
-          </span>
-        </span>
+        <span class="fig-icon fig-toggle" aria-hidden="true"><img src="assets/hero-figma/0566c.png" alt=""></span>
       </span>
-      <span class="fig-row" style="align-items:flex-start;">
-        <span class="fig-cluster-left" aria-hidden="true">
-          <span class="fig-dot-grad"><img src="assets/hero-figma/0f165.svg" alt=""></span>
-          <span class="fig-dot-badge"><i></i></span>
-          <span class="fig-connector"><img src="assets/hero-figma/3eee8.svg" alt=""></span>
-          <span class="fig-play-dot"><img src="assets/hero-figma/dbccb.svg" alt=""></span>
-        </span>
+      <span class="fig-row">
+        <span class="fig-icon fig-dashed" aria-hidden="true"><img src="assets/hero-figma/e5f63.png" alt=""></span>
         <span class="fig-col">
           <span class="fig-row">
             complicated
-            <span class="fig-venn" aria-hidden="true">
-              <img class="c1" src="assets/hero-figma/29317.svg" alt="">
-              <img class="c2" src="assets/hero-figma/31044.svg" alt="">
-              <span class="pill"><img src="assets/hero-figma/26500.svg" alt=""></span>
-            </span>
+            <span class="fig-icon fig-cmd-toggle" aria-hidden="true"><img src="assets/hero-figma/8e6d7.png" alt=""></span>
           </span>
           <span class="fig-row">
             feel obvious.
-            <span class="fig-end-arrow" aria-hidden="true"><img src="assets/hero-figma/1e269.svg" alt=""></span>
+            <span class="fig-icon fig-check" aria-hidden="true"><img src="assets/hero-figma/c923b.png" alt=""></span>
           </span>
         </span>
       </span>
     </h1>
-    <p class="subline rise d3"><b>Hadas Kalfa, Product Designer UI/UX.</b><br>Product design has always been more than just a job. It's my passion.</p>
+    <p class="hero-tagline rise d3">5+ years in digital design, 2 of them in end-to-end product UX.</p>
   </div>
 </header>
 
