@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="76.6811" height="77.6811" viewBox="0 0 76.6811 77.6811" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Container" filter="url(#filter0_d_0_12)">
+<rect x="7.34054" y="4.89369" width="62" height="63" rx="31" fill="#FD7F41" shape-rendering="crispEdges"/>
+<path id="Union" d="M53.7827 51.4458C53.2522 52.1933 52.2159 52.3697 51.4683 51.8394L24.092 32.4087L22.2231 31.0821L24.067 29.7197L35.2452 21.4683C35.9826 20.9243 37.0221 21.0807 37.5665 21.8179C38.111 22.5555 37.9545 23.5958 37.2169 24.1402L27.8846 31.0294L53.3892 49.1314C54.1366 49.6619 54.3128 50.6983 53.7827 51.4458Z" fill="#FEFBF8"/>
+</g>
+<defs>
+<filter id="filter0_d_0_12" x="0" y="0" width="76.6811" height="77.6811" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2.44685"/>
+<feGaussianBlur stdDeviation="3.67027"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_12"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_0_12" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+</defs>
+</svg>
