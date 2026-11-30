@@ -21,6 +21,7 @@
     --line-strong:#D3CFC4;
     --accent:#0012D6;
     --accent-soft:#E7E9FB;
+    --accent-hover:#FD7F41;
     --good:#1D7A57;
     --on-dark:#F7F6F3;
     --on-dark-muted:rgba(247,246,243,.56);
@@ -170,7 +171,7 @@
   .tag{font-size:13px;font-weight:500;letter-spacing:0.03em;color:var(--secondary);border:1px solid var(--line-strong);border-radius:20px;padding:5px 14px;}
   .metric{text-align:left;display:flex;align-items:baseline;gap:14px;}
   .metric .num{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,42px);letter-spacing:-0.03em;line-height:1;transition:color .3s ease;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
-  .card:hover .metric .num,.card:focus-visible .metric .num{color:var(--accent);}
+  .card:hover .metric .num,.card:focus-visible .metric .num{color:var(--accent-hover);}
   .metric .lbl{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0.02em;}
   .metric-phrase{font-size:17px;color:var(--secondary);line-height:1.4;}
   .metric-phrase-strong{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,42px);letter-spacing:-0.03em;color:var(--accent);}
@@ -217,15 +218,15 @@
   .contact-eyebrow{font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,246,243,.4);margin-bottom:22px;}
   .contact-title{font-family:var(--font-display);font-weight:600;font-size:clamp(52px,11vw,152px);letter-spacing:-0.03em;line-height:0.95;color:var(--on-dark);margin-bottom:20px;}
   .mailbtn{font-family:var(--font-body);font-weight:300;font-size:clamp(32px,6vw,72px);letter-spacing:-0.02em;line-height:1;background:none;border:none;color:var(--on-dark);padding:0;position:relative;display:inline-block;text-align:left;}
-  .mailbtn .underline{position:absolute;left:0;bottom:-6px;width:0;height:3px;background:var(--accent);transition:width .45s cubic-bezier(.22,.61,.36,1);}
+  .mailbtn .underline{position:absolute;left:0;bottom:-6px;width:0;height:3px;background:var(--accent-hover);transition:width .45s cubic-bezier(.22,.61,.36,1);}
   .mailbtn:hover .underline,.mailbtn:focus-visible .underline{width:100%;}
-  .mailbtn:hover,.mailbtn:focus-visible{color:var(--accent);}
+  .mailbtn:hover,.mailbtn:focus-visible{color:var(--accent-hover);}
   .copy-hint{margin-top:20px;font-size:13px;font-weight:300;color:rgba(247,246,243,.4);letter-spacing:0.02em;}
   .copy-hint.copied{color:var(--good);}
 
   .contact-links{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;color:var(--on-dark-muted);}
   .contact-links a{transition:color .3s ease;}
-  .contact-links a:hover{color:var(--accent);}
+  .contact-links a:hover{color:var(--accent-hover);}
   .contact-links .dot-sep{color:var(--on-dark-line);}
   .contact-links .linkedin-link{font-size:22px;color:var(--on-dark);}
   .contact-links .phone-link{font-size:22px;font-weight:600;color:var(--on-dark);}
