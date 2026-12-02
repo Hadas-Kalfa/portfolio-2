@@ -149,9 +149,9 @@
   .in .d1{transition-delay:.05s;}.in .d2{transition-delay:.14s;}.in .d3{transition-delay:.23s;}.in .d4{transition-delay:.32s;}
 
   /* section frame */
-  .section{padding:28px 0;border-top:1px solid var(--line);}
+  .section{padding:28px 0;}
   #work{padding-bottom:120px;}
-  .sec-label{font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:20px 0 4px;}
+  .sec-label{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,5.2vw,56px);letter-spacing:-0.01em;text-align:center;color:#FD7F41;padding:24px 0 36px;}
 
   /* work list */
   .work{list-style:none;display:flex;flex-direction:column;gap:28px;}
@@ -167,6 +167,10 @@
   .card-title{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.9vw,44px);letter-spacing:-0.025em;line-height:1.15;}
   .card-kicker{font-size:15px;color:var(--muted);margin-top:8px;}
   .card-desc{color:var(--secondary);font-size:17px;margin-top:20px;max-width:52ch;line-height:1.65;}
+  a.card[href="remember/index.html"] .card-title{color:#00164A;font-size:clamp(34px,4.6vw,50px);}
+  a.card[href="remember/index.html"] .card-title + .card-desc{font-size:20px;margin-top:10px;}
+  .card-cta{display:inline-flex;align-items:center;gap:8px;background:#ED7352;color:#fff;font-weight:500;font-size:15px;border-radius:999px;padding:12px 22px;margin-top:24px;width:fit-content;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease;}
+  .card:hover .card-cta,.card:focus-visible .card-cta{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(237,115,82,0.4);}
   .tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;}
   .tag{font-size:13px;font-weight:500;letter-spacing:0.03em;color:var(--secondary);border:1px solid var(--line-strong);border-radius:20px;padding:5px 14px;}
   .metric{text-align:left;display:flex;align-items:baseline;gap:14px;}
@@ -305,7 +309,21 @@
 <main>
 <section class="section" id="work">
   <div class="wrap-work">
+    <h2 class="sec-label">Projects</h2>
     <ul class="work">
+
+      <li><a class="card" href="remember/index.html">
+        <div class="card-content">
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Remember</h3>
+              <p class="card-desc">A digital memorial platform</p>
+              <span class="card-cta">View case study <span aria-hidden="true">↗</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-media"><img src="assets/covers/remember.png" alt="Remember project screenshot" loading="lazy" /></div>
+      </a></li>
 
       <li><a class="card" href="hcm-payroll.html">
         <div class="card-content">
@@ -320,21 +338,6 @@
           </div>
         </div>
         <div class="card-media"><img src="assets/covers/hcm-payroll-cover.png" alt="HCM Teacher Payroll project screenshot" loading="lazy" /></div>
-      </a></li>
-
-      <li><a class="card" href="https://www.figma.com/proto/qVGHDtOiZ5Xxaot6amWma6/Portfolio-Hadas-Kalfa-UI-UX?node-id=2120-283&t=QOTczKvLTst0VluJ-1&scaling=scale-down-width&content-scaling=fixed&page-id=2003%3A6" target="_blank" rel="noopener">
-        <div class="card-content">
-          <div class="card-body">
-            <div>
-              <h3 class="card-title">Remember</h3>
-              <p class="card-kicker">B2C digital memorial platform</p>
-              <p class="card-desc">Turned a cold, confusing memorial form into an intuitive space families can lean on during their hardest days.</p>
-              <div class="tags"><span class="tag">consumer</span><span class="tag">emotional design</span></div>
-            </div>
-            <div class="metric"><div class="num">40%</div><div class="lbl">thanks to building a Design System</div></div>
-          </div>
-        </div>
-        <div class="card-media"><img src="assets/covers/remember.png" alt="Remember project screenshot" loading="lazy" /></div>
       </a></li>
 
       <li><a class="card" href="https://www.figma.com/proto/qVGHDtOiZ5Xxaot6amWma6/Portfolio-Hadas-Kalfa-UI-UX?node-id=2321-3618&t=hdgOBkBqcGuoVrxA-1&scaling=scale-down-width&content-scaling=fixed&page-id=2003%3A6" target="_blank" rel="noopener">

@@ -9,27 +9,38 @@
 <meta name="description" content="Redesigning Remember, a digital memorial platform: turning a cold, confusing memorial form into an intuitive, emotionally supportive space for grieving families." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --paper:#F7F7F5;
-    --surface:#FFFFFF;
-    --ink:#0B2852;
-    --secondary:#646464;
+    /* tokens below are pulled directly from the Figma file's variables (not approximated) */
+    --paper:#FEFBF8;            /* רקע אתר */
+    --surface:#FFFFFF;          /* לבן פרוטפוליו */
+    --ink:#0B2852;              /* קייסטאדי כחול ריממבר */
+    --navy:#0B2852;             /* קייסטאדי כחול ריממבר */
+    --secondary:#656565;        /* אפור טקסט משני */
     --muted:#9A968B;
     --line:#E4E1D8;
     --line-strong:#D3CFC4;
-    --accent:#FD7F41;
+    --accent:#FD7F41;           /* כתום פרוטפוליו */
     --accent-soft:#FDE9DE;
-    --navy:#0B2852;
-    --coral:#ED7352;
+    --peach:#FEE7DB;
+    --peach-soft:#FFEFE7;
+    --tint:#F0F3FA;             /* תכלת ריממבר קייסטאדי */
+    --sky:#94CAFE;               /* תכלת פרוטפוליו */
+    --glow:#A0D3F6;
+    --coral:#ED7352;             /* Color 7 */
     --good:#1D7A57;
-    --on-dark:#FFFFFF;
+    --heading-black:#1A1A1A;    /* שחור כותרת */
+    --on-dark:#FAFBFF;          /* White (hero text on navy) */
     --on-dark-muted:rgba(255,255,255,.56);
     --on-dark-line:rgba(255,255,255,.14);
     --font-display:"Poppins",-apple-system,system-ui,sans-serif;
     --font-body:"Poppins",-apple-system,system-ui,sans-serif;
     --max:1280px;
+    /* צל הדמיה מסכים בקייסטאדי — official mockup/phone-screen shadow */
+    --shadow-mockup:0 1px 2px rgba(0,0,0,.2),0 4px 4px rgba(0,0,0,.169),0 -1px 14.4px -4px rgba(0,0,0,.102),0 1px 8.2px 2px rgba(0,0,0,.102),0 4px 13.5px 1px rgba(0,0,0,.051);
+    /* צל סופי לשימוש! — official "final shadow to use" */
+    --shadow-card:-1px 1px 26.2px 0 rgba(11,40,82,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
@@ -66,6 +77,9 @@
   }
 
   .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  /* case content column — matches Figma frame 2881:10048: 1441px wide, 104px side padding, 105px gap between sections */
+  .case-wrap{max-width:1441px;margin:0 auto;padding:0 32px;}
+  @media (min-width:1280px){ .case-wrap{padding:0 104px;} }
 
   /* nav */
   .nav{position:sticky;top:0;z-index:50;background:rgba(247,246,243,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
@@ -83,159 +97,246 @@
   .in .rise{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
   .in .d1{transition-delay:.05s;}.in .d2{transition-delay:.14s;}.in .d3{transition-delay:.23s;}
 
-  /* hero — exact values below match live Framer source (global-football-283605.framer.app) at 1440px desktop;
-     below that breakpoint the layout stacks/scales fluidly since no source data exists for narrower widths. */
-  .remember-hero{background:#487491;padding:64px 24px 48px;}
-  .remember-hero-inner{display:flex;flex-direction:column;align-items:flex-start;gap:40px;}
-  .remember-hero-text{width:100%;max-width:512px;flex:none;}
-  .remember-hero-title{font-family:"Poppins","Poppins Placeholder",sans-serif;font-weight:700;font-size:clamp(34px,7vw,55px);line-height:1.1;letter-spacing:-0.02em;color:#F9FBFF;}
-  .remember-hero-sub{font-family:"Poppins","Poppins Placeholder",sans-serif;font-weight:400;font-size:clamp(18px,3.4vw,27px);line-height:1.2;letter-spacing:-0.02em;color:#F9FBFF;margin-top:2px;}
-  .remember-hero-meta{margin-top:40px;}
-  .remember-hero-meta p{font-family:"Poppins","Poppins Placeholder",sans-serif;font-weight:300;font-size:18px;line-height:1.5;letter-spacing:-0.01em;color:#F9FBFF;}
-  .remember-hero-meta p + p{margin-top:8px;}
+  /* hero — matches Figma node 2881:11864 exactly: 1440x813, bg #487492, blurred glow ellipse, hero text/image at 1440px desktop */
+  .remember-hero{position:relative;background:#487492;overflow:hidden;padding:48px 24px 40px;}
+  .remember-hero-glow{position:absolute;pointer-events:none;width:387px;height:398px;}
+  .remember-hero-inner{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:40px;max-width:1200px;margin:0 auto;}
+  .remember-hero-text{width:100%;max-width:512px;flex:none;display:flex;flex-direction:column;}
+  .remember-hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,7vw,55.017px);line-height:1.1;letter-spacing:-0.02em;color:#FAFBFF;}
+  .remember-hero-sub{font-family:var(--font-display);font-weight:400;font-size:clamp(18px,3.4vw,27px);line-height:1.2;letter-spacing:-0.02em;color:#FAFBFF;margin-top:2px;}
+  .remember-hero-meta{margin-top:32px;}
+  .remember-hero-meta p{font-family:var(--font-display);font-size:18px;line-height:1.5;letter-spacing:-0.01em;color:#FAFBFF;}
   .remember-hero-meta .lbl{font-weight:500;}
-  .remember-hero-media{flex:none;width:100%;max-width:418px;}
+  .remember-hero-meta .val{font-weight:300;}
+  .remember-hero-media{flex:none;width:100%;max-width:420px;margin:0 auto;}
   .remember-hero-media img{width:100%;height:auto;display:block;}
-  @media (min-width:1300px){
-    .remember-hero{padding:244px 0 78px 150px;}
-    .remember-hero-inner{flex-direction:row;align-items:flex-start;gap:132px;}
-    .remember-hero-text{width:512px;}
-    .remember-hero-meta{margin-top:305px;}
-    .remember-hero-media{width:418px;margin-top:17px;}
+  @media (min-width:1280px){
+    .remember-hero{padding:126px 0 87px;}
+    .remember-hero-glow{left:835px;top:59px;}
+    .remember-hero-inner{flex-direction:row;align-items:flex-end;gap:164px;padding-left:0;}
+    .remember-hero-text{width:512px;height:488px;justify-content:space-between;}
+    .remember-hero-meta{margin-top:0;}
+    .remember-hero-media{width:524px;margin:0;}
   }
 
-  /* section frame — no divider border between sections (verified: none in source) */
-  .cs-section{padding:88px 0;}
-  .cs-section.tight{padding:56px 0;}
-  .cs-label{font-family:var(--font-display);font-weight:300;font-size:clamp(32px,4vw,56px);letter-spacing:-0.01em;color:var(--accent);margin-bottom:0;}
-  .cs-statement{font-family:var(--font-display);font-weight:500;font-size:32px;letter-spacing:normal;line-height:1.3;max-width:19ch;color:var(--navy);}
-  .cs-body{font-size:18px;color:var(--secondary);line-height:1.6;max-width:66ch;margin-top:24px;}
+  /* section rhythm — 105px gap between top-level sections at desktop, matches Figma flex gap */
+  main{padding-top:56px;}
+  @media (min-width:1280px){ main{padding-top:80px;} }
+  .cs-section{margin-top:64px;}
+  .cs-section:first-child{margin-top:0;}
+  @media (min-width:1280px){ .cs-section{margin-top:105px;} }
+  .cs-section.tight{margin-top:48px;}
+
+  /* chapter eyebrow — used ONLY for Overview / Problem Statement / Research / Goal / Solutions / Design System, per Figma */
+  .cs-eyebrow{font-family:var(--font-display);font-weight:300;font-size:clamp(30px,6vw,56px);line-height:1.5;letter-spacing:-0.015em;color:var(--accent);}
+  /* primary title — used as the section's own heading everywhere else, and as the secondary line under an eyebrow */
+  .cs-title{font-family:var(--font-display);font-weight:500;font-size:32px;line-height:1.28;letter-spacing:normal;color:var(--navy);}
+  .cs-statement{font-family:var(--font-display);font-weight:500;font-size:32px;line-height:1.28;color:var(--navy);max-width:20ch;}
+  .cs-body{font-size:18px;color:var(--secondary);line-height:1.5;opacity:.85;max-width:66ch;margin-top:24px;}
   .cs-body + .cs-body{margin-top:16px;}
+  .cs-head{max-width:560px;}
 
-  /* two column layout */
-  .cs-grid{display:grid;grid-template-columns:1fr;gap:56px;}
-  @media (min-width:860px){
-    .cs-grid.cols-2{grid-template-columns:1fr 1fr;}
-    .cs-grid.cols-2-wide{grid-template-columns:0.9fr 1.1fr;}
-  }
+  /* peach gradient card — the soft panel behind Solutions/Homepage/Creating Memorial Pages/Store/Account/Confessions */
+  .cs-card{position:relative;border-radius:16px;overflow:hidden;padding:40px 24px;box-shadow:var(--shadow-card);}
+  .cs-card::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--peach),rgba(255,255,255,0));pointer-events:none;}
+  .cs-card > *{position:relative;}
+  @media (min-width:1280px){ .cs-card{padding:49px 64px;} }
 
-  /* stats — circular progress ring, matched to source (SVG donut, orange fill on #E7E7E7 track) */
-  .stats-row{display:grid;grid-template-columns:1fr;gap:40px;margin-top:48px;}
-  @media (min-width:640px){ .stats-row{grid-template-columns:repeat(3,1fr);} }
-  .stat-ring{width:137px;height:137px;border-radius:50%;background:conic-gradient(var(--accent) var(--pct),#E7E7E7 0);display:flex;align-items:center;justify-content:center;position:relative;}
-  .stat-ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--paper);}
-  .stat-num{position:relative;z-index:1;font-family:var(--font-display);font-weight:500;font-size:32px;color:var(--navy);letter-spacing:normal;font-variant-numeric:tabular-nums;}
-  .stat-lbl{font-size:16px;color:var(--secondary);margin-top:16px;max-width:28ch;line-height:1.55;}
+  /* stats — real exported circular-progress SVG assets (track + arc), not a CSS approximation */
+  .stats-row{display:flex;gap:39px;align-items:flex-start;flex-wrap:wrap;margin-top:24px;}
+  .stat{display:flex;gap:32px;align-items:center;flex:1 1 260px;min-width:260px;}
+  .stat-ring{width:137px;height:137px;flex:none;position:relative;}
+  .stat-ring img,.stat-ring .ring-fill{position:absolute;inset:0;width:100%;height:100%;}
+  .stat-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:500;font-size:32px;line-height:41px;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .stat-lbl{font-size:18px;color:var(--navy);opacity:.85;line-height:1.5;max-width:210px;}
 
-  /* persona card */
-  .persona-card{border:1px solid var(--line);border-radius:28px;padding:56px;background:var(--surface);}
-  .persona-head{display:flex;align-items:center;gap:24px;}
-  .persona-avatar{width:88px;height:88px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--accent-soft);}
+  /* user persona */
+  .persona-card{background:var(--surface);border-radius:16px;padding:24px 48px 24px 32px;box-shadow:0 18px 56px rgba(0,0,0,.1),0 10px 18px rgba(0,0,0,.05),0 4px 6px rgba(0,0,0,.04);margin-top:24px;}
+  .persona-grid{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;}
+  .persona-left{background:var(--peach-soft);border-radius:16px;padding:0 24px 24px;flex:1 1 380px;max-width:478px;}
+  .persona-head{display:flex;align-items:flex-start;gap:26px;padding-top:24px;}
+  .persona-avatar{width:88px;height:88px;border-radius:50%;overflow:hidden;flex-shrink:0;}
   .persona-avatar img{width:100%;height:100%;object-fit:cover;}
-  .persona-name{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.6vw,40px);letter-spacing:-0.02em;}
-  .persona-quote{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.45;letter-spacing:-0.015em;color:var(--ink);margin-top:32px;}
-  .persona-meta{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:36px;padding-top:32px;border-top:1px solid var(--line);}
-  .persona-meta-item .lbl{font-size:12.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);}
-  .persona-meta-item .val{font-size:17px;color:var(--secondary);margin-top:8px;}
-  .persona-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
-  .persona-tools .tag{font-size:13.5px;font-weight:500;color:var(--secondary);border:1px solid var(--line-strong);border-radius:20px;padding:5px 15px;}
+  .persona-name{font-family:var(--font-display);font-weight:500;font-size:clamp(26px,3.2vw,36.48px);letter-spacing:-0.01em;color:var(--navy);padding-bottom:14px;}
+  .persona-name .light{font-weight:200;}
+  .persona-quote{font-size:18px;line-height:1.5;color:var(--navy);margin-top:24px;}
+  .persona-meta{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .persona-meta p{font-size:18px;line-height:1.5;color:var(--navy);}
+  .persona-meta .lbl{font-weight:600;}
+  .persona-meta .val{color:var(--secondary);font-weight:400;}
+  .persona-tools-label{font-size:18px;font-weight:600;color:var(--navy);margin-top:4px;display:block;}
+  .persona-tools{display:grid;grid-template-columns:repeat(2,max-content);gap:8px;margin-top:8px;}
+  .persona-tools .tag{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:8px;padding:8px 16px;font-size:18px;font-weight:300;color:#000;}
+  .persona-tools .tag img{width:19px;height:19px;}
+  .persona-right{flex:1 1 500px;display:flex;gap:32px;flex-wrap:wrap;padding-top:16px;}
+  .trait-col{flex:1 1 260px;}
+  .trait-col h4{font-size:18px;font-weight:600;color:var(--navy);opacity:.85;margin-bottom:0;}
+  .trait-col p{font-size:18px;color:var(--secondary);line-height:1.5;opacity:.85;}
+  .trait-col .block + .block{margin-top:25px;}
 
-  .trait-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-top:10px;}
-  @media (min-width:640px){ .trait-grid{grid-template-columns:1fr 1fr;} }
-  .trait h4{font-size:14.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:12px;}
-  .trait ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
-  .trait li{font-size:16px;color:var(--secondary);line-height:1.6;padding-left:18px;position:relative;}
-  .trait li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+  /* pull quote — marks flow inline with the text (sized in em) so they scale with it smoothly at every width, with no breakpoint jump */
+  .cs-quote{display:flex;justify-content:center;text-align:center;}
+  .cs-quote-inner{max-width:787px;margin:0 auto;padding:0 28px;}
+  .cs-quote p{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3.2vw,32px);line-height:1.5;letter-spacing:-0.015em;color:var(--secondary);}
+  .quote-mark{display:inline-block;width:.95em;height:auto;vertical-align:-.22em;}
+  .quote-mark.start{margin-right:8px;}
+  .quote-mark.end{margin-left:8px;}
 
   /* user journey */
-  .journey-track{display:flex;flex-direction:column;gap:24px;margin-top:8px;}
-  .journey-row{border:1px solid var(--line-strong);border-radius:20px;padding:28px;}
-  .journey-row.new{border-color:var(--accent);background:var(--accent-soft);}
-  .journey-row-label{font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
-  .journey-row.new .journey-row-label{color:var(--accent);}
-  .journey-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
-  .journey-step{border-inline-start:2px solid var(--line-strong);padding-inline-start:14px;}
-  .journey-row.new .journey-step{border-inline-start-color:var(--accent);}
-  .step-title{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:8px;}
-  .step-desc{font-size:14px;color:var(--secondary);line-height:1.55;}
-  @media (max-width:960px){ .journey-steps{grid-template-columns:1fr 1fr;} }
-  @media (max-width:560px){ .journey-steps{grid-template-columns:1fr;} }
+  .journey-track{display:flex;flex-direction:column;gap:35px;margin-top:24px;}
+  .journey-row{display:flex;align-items:center;column-gap:16px;row-gap:28px;flex-wrap:wrap;}
+  /* fixed width so both rows' card grids start at the same x. Must be >= the WIDER label's own rendered
+     width ("Common user journey:" is actually wider than "Desired user journey:" despite having fewer
+     characters, ~209px) — a basis smaller than that gets silently overridden by the flex item's automatic
+     min-width (content width, since white-space:nowrap blocks wrapping), so each label ends up a different
+     width and the card grid beside it starts at a different x per row. Kept as close to 209px as a small
+     safety buffer allows (212px) rather than rounding up further: .journey-row's unwrapped content
+     (label + gap + 5 fixed-size cards + their gaps) is only ~6-8px narrower than .case-wrap's own hard cap
+     (max-width:1441px minus its ≥1280px padding = 1233px content width, which is a ceiling that does NOT
+     grow at any viewport width beyond ~1649px) — a wider label basis than this silently eats that margin
+     and makes the row wrap at literally every width, forever, not just below some breakpoint. */
+  .journey-row-label{font-size:18px;font-weight:600;color:var(--navy);flex:0 0 212px;width:212px;white-space:nowrap;}
+  .journey-steps{display:flex;column-gap:16px;row-gap:56px;flex-wrap:wrap;flex:1 1 auto;}
+  .journey-card{position:relative;width:187px;height:200px;flex:none;}
+  .journey-card img.frame{position:absolute;inset:0;width:100%;height:100%;}
+  .journey-card-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 16px 40px;text-align:center;}
+  .journey-card-content p{font-size:16px;line-height:1.5;color:var(--secondary);opacity:.85;}
+  /* emoji sits centered on the open slit at the bottom of the card frame, not in the text flow */
+  .journey-card .emoji{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);font-size:40px;line-height:1;}
+  .journey-step-label{font-size:14px;font-weight:600;color:var(--muted);text-align:center;width:187px;text-transform:uppercase;letter-spacing:.04em;}
+  .journey-steps-col{display:flex;flex-direction:column;align-items:center;gap:8px;}
 
-  /* pull quote — plain text on page background, no panel (verified: no dark panel in source) */
-  .cs-quote p{font-family:var(--font-display);font-weight:500;font-size:32px;line-height:1.3;color:var(--secondary);max-width:22ch;}
+  /* what did we research */
+  .research-grid{display:flex;gap:48px;flex-wrap:wrap;margin-top:24px;}
+  .research-item .rt{font-size:18px;color:var(--navy);opacity:.85;margin-bottom:13px;}
+  .research-item .imgs{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
+  .research-item .imgs img{max-height:48px;width:auto;object-fit:contain;}
 
-  /* goal panel (navy, bookend) */
-  .cs-goal{background:var(--navy);color:var(--on-dark);border-radius:28px;padding:88px 48px;text-align:center;}
-  .cs-goal .cs-label{color:var(--accent);justify-content:center;}
-  .cs-goal p{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.6;letter-spacing:normal;max-width:26ch;margin:24px auto 0;}
+  /* goal panel */
+  .cs-goal{background:var(--navy);color:var(--on-dark);border-radius:16px;padding:32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .cs-goal .cs-eyebrow{margin:0;}
+  .cs-goal p{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.6;color:var(--on-dark);max-width:52ch;}
 
-  /* research logos */
-  .research-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-top:40px;}
-  @media (min-width:640px){ .research-grid{grid-template-columns:1fr 1fr;} }
-  .research-item .rt{font-size:15.5px;font-weight:500;color:var(--secondary);margin-bottom:16px;}
-  .research-item .imgs{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);min-height:96px;overflow:hidden;}
-  .research-item .imgs img{max-height:44px;max-width:100%;width:auto;height:auto;min-width:0;object-fit:contain;flex-shrink:1;}
+  /* takeaways */
+  .takeaway-grid{display:grid;grid-template-columns:repeat(3,269px);gap:24px;margin-top:32px;}
+  .takeaway{width:269px;}
+  @media (max-width:900px){ .takeaway-grid{grid-template-columns:repeat(auto-fit,269px);} }
+  .takeaway .tnum{display:block;font-family:var(--font-display);font-weight:300;font-size:40px;letter-spacing:-0.02em;color:var(--accent);opacity:.85;}
+  .takeaway h4{font-size:18px;font-weight:600;color:var(--navy);margin-top:4px;}
+  .takeaway p{font-size:18px;color:var(--secondary);line-height:1.5;opacity:.85;margin-top:2px;}
 
-  /* numbered spec list — replaces old hand-drawn callout arrows */
-  .spec-list{list-style:none;display:flex;flex-direction:column;gap:28px;counter-reset:spec;}
-  .spec-list li{display:flex;gap:20px;align-items:flex-start;}
-  .spec-num{flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:14px;color:var(--accent);}
-  .spec-list h4{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;}
-  .spec-list p{font-size:16px;color:var(--secondary);line-height:1.6;}
-
-  /* takeaways numbered rows */
-  .takeaway-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:40px;border-top:1px solid var(--line-strong);}
-  @media (min-width:760px){ .takeaway-grid{grid-template-columns:1fr 1fr;} }
-  .takeaway{padding:30px 0;border-bottom:1px solid var(--line-strong);display:flex;gap:22px;}
-  @media (min-width:760px){ .takeaway:nth-child(odd){padding-right:36px;border-right:1px solid var(--line-strong);} .takeaway:nth-child(even){padding-left:36px;} }
-  .takeaway .tnum{font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--muted);flex-shrink:0;width:30px;}
-  .takeaway h4{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px;}
-  .takeaway p{font-size:16px;color:var(--secondary);line-height:1.6;}
-
-  /* media blocks */
+  /* wireframes / UI concept */
   .media{display:flex;justify-content:center;}
-  .media img{max-width:100%;height:auto;display:block;border-radius:10px;filter:drop-shadow(0 24px 32px rgba(29,29,31,0.22)) drop-shadow(0 8px 12px rgba(29,29,31,0.16));}
-  .media.flat img{border-radius:16px;filter:drop-shadow(0 20px 30px rgba(29,29,31,0.18)) drop-shadow(0 6px 10px rgba(29,29,31,0.14));}
-  .media-row{display:flex;flex-direction:column;gap:40px;align-items:center;}
-  @media (min-width:760px){ .media-row.two{flex-direction:row;align-items:flex-start;} .media-row.two .media{flex:1;} }
-  .mobile-strip{display:flex;gap:36px;overflow-x:auto;padding:14px 4px 22px;align-items:flex-end;}
-  .mobile-strip .media{flex:0 0 auto;width:210px;}
-  .mobile-strip .media img{border-radius:14px;}
-  .mobile-strip::-webkit-scrollbar{height:6px;}
-  .mobile-strip::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:10px;}
+  .media img{max-width:100%;height:auto;display:block;border-radius:8px;}
+  .inspo-grid{display:flex;gap:23px;align-items:center;flex-wrap:wrap;margin-top:24px;}
+  .inspo-tiles{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 500px;}
+  .inspo-tiles img{height:175px;width:auto;border-radius:8px;object-fit:cover;flex:1 1 auto;}
+  .inspo-notes{flex:1 1 420px;display:flex;flex-direction:column;gap:24px;max-width:513px;}
+  .inspo-note{display:flex;gap:14px;align-items:flex-start;}
+  .inspo-note img{width:8px;height:32px;flex:none;margin-top:4px;}
+  .inspo-note h4{font-size:32px;font-weight:500;color:var(--navy);line-height:41px;}
+  .inspo-note p{font-size:18px;color:var(--secondary);opacity:.85;line-height:1.5;}
 
-  /* screen + caption pairing (each mockup sits directly above its own captions) */
-  .screen-grid{display:grid;grid-template-columns:1fr;gap:48px;}
-  @media (min-width:760px){ .screen-grid{grid-template-columns:repeat(3,1fr);align-items:start;} .screen-grid.cols-2{grid-template-columns:repeat(2,1fr);} }
-  .screen-item{display:flex;flex-direction:column;align-items:center;gap:28px;}
-  .screen-item .media img{max-width:220px;}
-  .screen-captions{display:flex;flex-direction:column;gap:20px;width:100%;max-width:260px;}
-  .screen-caption h4{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:6px;}
-  .screen-caption p{font-size:14px;color:var(--secondary);line-height:1.55;}
+  /* design system */
+  .ds-grid{display:flex;gap:50px;flex-wrap:wrap;margin-top:24px;}
+  .ds-col h4{font-size:18px;font-weight:600;color:var(--accent);opacity:.85;margin-bottom:16px;}
+  .ds-type-row{display:flex;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:-0.01em;color:var(--navy);width:182px;}
+  .ds-type-row .b{font-weight:700;} .ds-type-row .sb{font-weight:600;} .ds-type-row .r{font-weight:400;}
+  .ds-wordmark{font-size:63px;font-weight:600;letter-spacing:-0.015em;color:var(--navy);margin:16px 0;}
+  .ds-type-labels{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--navy);width:100%;}
+  .ds-icons{display:grid;grid-template-columns:repeat(5,34px);gap:29px 38px;width:325px;}
+  .ds-icons img{width:34px;height:34px;}
+  .ds-swatches{display:flex;flex-direction:column;gap:7px;width:130px;}
+  .ds-swatch{height:48px;border-radius:7px;display:flex;align-items:flex-end;padding:0 0 10px 13px;font-size:9px;color:#fff;}
+  .ds-swatch.light{color:var(--navy);border:1px solid #bbb;}
+  .ds-visual img{width:200px;height:auto;}
 
-  .subsection{margin-top:80px;}
+  /* homepage / creating memorial pages / store / account / confessions */
+  .cmp-note{position:absolute;max-width:240px;}
+  .cmp-note h4{font-size:18px;font-weight:600;color:var(--navy);opacity:.85;}
+  .cmp-note p{font-size:18px;color:var(--secondary);opacity:.85;line-height:1.5;margin-top:4px;}
+  .cmp-caption{position:absolute;font-size:18px;font-weight:600;color:var(--accent);opacity:.85;text-align:center;width:212px;}
+  .cmp-caption.flow{position:static;width:auto;max-width:240px;}
+
+  /* Homepage figure — fluid flex layout (not fixed absolute positions), so the arrows + notes stay beside the
+     phone at every width down to real mobile, instead of disappearing / dropping below it. Iron rule for the
+     composed sections that follow: arrows must point toward their text, and must never vanish on resize. */
+  .cmp-note.flow{position:static;max-width:220px;min-width:0;flex:1 1 auto;}
+  /* capped width + centered, so extra room on a wide screen sits outside the group (not stretched into a gap between the arrow and its text) */
+  /* nowrap forces real shrinking to kick in (flex-wrap:wrap would decide line-breaks from each item's UNSHRUNK size and wrap too early); only genuinely tiny phones fall back to stacking, via the media query below */
+  .homepage-visual{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;margin:32px auto 0;max-width:820px;}
+  @media (max-width:640px){ .homepage-visual{flex-wrap:wrap;} }
+  /* basis:auto lets the note reach its full 220px max-width (3-4 words/line) whenever there's room, only shrinking on a tight viewport */
+  .homepage-pair{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;}
+  .flow-arrow{width:36px;height:auto;flex:0 0 auto;pointer-events:none;}
+  /* shrinks with the viewport well before the pairs would ever need to wrap below the phone */
+  .phone-mock-flow{width:clamp(130px,24vw,247px);aspect-ratio:247/536;flex:0 0 auto;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-mockup);}
+  .phone-mock-flow img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* Creating Memorial Pages — same fluid flow principle as Homepage: note+arrow pairs stay stacked in their own
+     column beside the phone(s); the whole row only ever drops to wrapping (groups stacking) on a genuinely tiny screen. */
+  .flow-pair{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;}
+  .memorial-notes-col{display:flex;flex-direction:column;gap:20px;flex:0 1 auto;min-width:0;}
+  .memorial-phone-col{display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 0 auto;}
+  .memorial-figure-row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:nowrap;margin-top:32px;max-width:1120px;margin-left:auto;margin-right:auto;}
+  .memorial-figure-row + .memorial-figure-row{margin-top:72px;}
+  @media (max-width:1459px){ .memorial-figure-row{flex-wrap:wrap;} }
+  /* shared grid across a subsection's multiple figure-rows: a CSS-grid column track is sized once for the WHOLE
+     grid (max of every row's content in that column), so phones/notes in different rows land in the same x
+     position automatically — flexbox's independent per-row centering can never guarantee that (each row's
+     visual center depends on ITS OWN total width, which differs row to row). Rows opt in via display:contents
+     (so their children become direct grid items) and each child gets an explicit grid-row/grid-column.
+     BUT: unlike a flex row, CSS grid's auto-sized columns have no flex-shrink/min-width safety net — when the
+     available width can't fit every column's natural (unshrunk) size, grid silently squashes whichever columns
+     have the most "slack" down toward min-content instead of wrapping, so a note column can collapse to one
+     word per line and grow many lines tall, overflowing the card. Measured in-browser: this file's 4-column
+     composed-grid rows need ~1089px of pure content width (phone+phone+two note-columns+3 gaps) to render at
+     natural size without that squash — and because .cs-card's own side padding jumps from 24px to 64px at
+     min-width:1280px, the available width actually DIPS back below that need right at 1280-1439px even though
+     it was enough just under 1280px. So the safe grid-vs-stack breakpoint is NOT a round guessed number —
+     it's measured as the width where the padding-64 bucket finally has enough room again: 1440px, +20px buffer. */
+  .composed-grid{display:grid;grid-template-columns:repeat(4,auto);align-items:center;justify-content:center;column-gap:20px;row-gap:72px;max-width:1120px;margin:32px auto 0;}
+  .composed-grid > .memorial-figure-row{display:contents;}
+  @media (max-width:1459px){
+    .composed-grid{display:flex;flex-direction:column;gap:56px;max-width:none;}
+    .composed-grid > .memorial-figure-row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;}
+  }
+  .phone-mock-flow.pair-scale{width:clamp(108px,17vw,246px);}
+  .phone-mock-flow.acct-ratio{aspect-ratio:246/552;}
+
+  /* Some figure-rows hold TWO phone+note pairs side by side (e.g. Analytics phone+its note, next to the
+     Stories phone+its two notes). On a plain flex-wrap row, wrapping treats the 4 children as independent
+     items — it happily fits both phones on line 1 (there's room) and only THEN wraps the second phone's
+     notes to line 2 alone, separating them from their own phone even though neither phone nor its note
+     individually "ran out of room". .phone-group keeps a phone and its own note(s) as one atomic unit that
+     always wraps together, never letting one phone's notes land next to the OTHER phone. display:contents
+     by default so grid-row/grid-column on the real leaf children still works untouched; only becomes a real
+     flex container inside the composed-grid fallback below. */
+  .phone-group{display:contents;}
+  @media (max-width:1459px){ .phone-group{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;} }
+
+  .subsection{margin-top:56px;}
   .subsection:first-child{margin-top:0;}
-  .subsection h3{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.25;letter-spacing:-0.025em;margin-bottom:32px;}
+  .subsection h3{margin-bottom:16px;}
 
   /* cta button */
-  .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;font-weight:400;font-size:20px;border-radius:24px;padding:18px 34px;margin-top:36px;transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease;}
+  .cta-btn{display:flex;width:fit-content;align-items:center;gap:10px;background:var(--coral);color:#fff;font-weight:400;font-size:20px;border-radius:24px;padding:18px 34px;margin:40px auto 0;transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease;}
   .cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(237,115,82,0.4);}
 
   /* footer next */
-  .next-panel{background:var(--navy);color:var(--on-dark);border-radius:28px;padding:80px 56px;display:flex;flex-direction:column;gap:22px;align-items:flex-start;}
-  .next-panel .lbl{font-size:14px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-dark-muted);}
+  /* full-bleed: flush to the viewport edges (not inset like every other section, which sits in .case-wrap) */
+  .next-panel{background:var(--navy);color:var(--on-dark);padding:80px 32px;display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center;}
+  @media (min-width:1280px){ .next-panel{padding:80px 104px;} }
   .next-panel h3{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.1;letter-spacing:-0.035em;}
   .next-panel .go-link{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:var(--on-dark);border:1px solid var(--on-dark-line);border-radius:999px;padding:14px 24px;transition:border-color .3s ease,color .3s ease,background .3s ease;}
   .next-panel .go-link:hover{border-color:var(--accent);color:var(--accent);}
 
   @media (max-width:720px){
     .wrap{padding:0 22px;}
-    .cs-hero{padding:44px 0 40px;}
-    .cs-section{padding:52px 0;}
-    .persona-card{padding:28px;}
-    .persona-meta{grid-template-columns:1fr;}
-    .cs-dark-panel{padding:56px 24px;}
-    .cs-goal{padding:52px 26px;}
+    .case-wrap{padding:0 22px;}
+    .cs-card{padding:28px 20px;}
+    .persona-card{padding:20px;}
+    .persona-left{padding:0 16px 20px;}
     .next-panel{padding:44px 26px;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -260,149 +361,129 @@
 </nav>
 
 <header class="remember-hero">
+  <img class="remember-hero-glow" src="../assets/covers/remember/hero-glow.svg" alt="" aria-hidden="true" width="387" height="398">
   <div class="remember-hero-inner">
     <div class="remember-hero-text">
-      <h1 class="remember-hero-title">A Digital<br>Memorial Platform</h1>
-      <p class="remember-hero-sub">Redesigning &ldquo;Remember&rdquo; Experience</p>
+      <div>
+        <h1 class="remember-hero-title">A Digital<br>Memorial Platform</h1>
+        <p class="remember-hero-sub">Redesigning &ldquo;Remember&rdquo; Experience</p>
+      </div>
       <div class="remember-hero-meta">
-        <p>January, 2025</p>
-        <p><span class="lbl">Role:</span> UI/UX Product Designer</p>
-        <p><span class="lbl">Tools:</span> Figma, Adobe Photoshop</p>
+        <p><span class="lbl">Role:</span><span class="val"> UI/UX Product Designer</span></p>
       </div>
     </div>
     <div class="remember-hero-media">
-      <img src="https://framerusercontent.com/images/RiP70f0CpYSB9LO6EEYMDUiN6I.png?width=1048&height=1179" alt="Remember platform hero visual" width="1048" height="1179" loading="eager">
+      <img src="../assets/covers/remember/hero-mockup.png" alt="Remember platform hero visual" width="524" height="589" loading="eager">
     </div>
   </div>
 </header>
 
 <main>
+  <div class="case-wrap">
 
   <section class="cs-section in">
-    <div class="wrap">
-      <div class="cs-label">Overview</div>
+    <div class="cs-head">
+      <div class="cs-eyebrow">Overview</div>
       <p class="cs-statement">A digital memorial platform for creating and sharing personalized memory pages.</p>
-      <p class="cs-body" style="max-width:52ch;">Remember is an innovative digital memorial platform enabling the creation and sharing of personalized memory pages. In today's digital age, it offers a modern and accessible way to connect family and friends while preserving meaningful memories in an engaging and heartfelt manner.</p>
     </div>
+    <p class="cs-body">Remember is an innovative digital memorial platform enabling the creation and sharing of personalized memory pages. In today's digital age, it offers a modern and accessible way to connect family and friends while preserving meaningful memories in an engaging and heartfelt manner.</p>
   </section>
 
   <section class="cs-section in">
-    <div class="wrap">
-      <div class="cs-label">Problem</div>
-      <p class="cs-statement">A redesign was needed to make it intuitive, accessible, and emotionally resonant for users.</p>
-      <p class="cs-body" style="max-width:52ch;">Remember's digital memorial platform faced usability challenges, including a complex interface, difficult navigation, and limited personalization. A redesign was needed to make it intuitive, accessible, and emotionally resonant for users.</p>
+    <div class="cs-head">
+      <div class="cs-eyebrow">Problem Statement</div>
+      <p class="cs-statement" style="max-width:17ch;">A redesign was needed to make it intuitive, accessible, and emotionally resonant for users.</p>
     </div>
+    <p class="cs-body" style="max-width:none;">Remember's digital memorial platform faced usability challenges, including a complex interface, difficult navigation, and limited personalization. A redesign was needed to make it intuitive, accessible, and emotionally resonant for users.</p>
   </section>
 
   <section class="cs-section in" id="research">
-    <div class="wrap">
-      <div class="cs-label">Research</div>
+    <div class="cs-eyebrow">Research</div>
+    <div style="margin-top:24px;">
+      <h3 class="cs-title">User Research</h3>
+      <p class="cs-body" style="margin-top:24px;max-width:none;">A survey was conducted with 45 users, revealing that users often experienced frustration with the complex interface and unintuitive navigation. Due to this, there was a significant need to redesign Remember with a simpler, more emotionally supportive experience to help families preserve and share memories during difficult times, reducing stress and improving user satisfaction.</p>
+    </div>
+  </section>
 
-      <div class="subsection">
-        <h3>User Research</h3>
-        <p class="cs-body" style="margin-top:0;">A survey was conducted with 45 users, revealing that users often experienced frustration with the complex interface and unintuitive navigation. Due to this, there was a significant need to redesign Remember with a simpler, more emotionally supportive experience to help families preserve and share memories during difficult times, reducing stress and improving user satisfaction.</p>
-
-        <div class="stats-row">
-          <div class="stat">
-            <div class="stat-ring" style="--pct:78%"><div class="stat-num num" data-target="78" data-suffix="%">78%</div></div>
-            <div class="stat-lbl">experienced confusion when trying to create a memorial page</div>
-          </div>
-          <div class="stat">
-            <div class="stat-ring" style="--pct:65%"><div class="stat-num num" data-target="65" data-suffix="%">65%</div></div>
-            <div class="stat-lbl">found it difficult to invite and coordinate with family members due to complicated sharing process</div>
-          </div>
-          <div class="stat">
-            <div class="stat-ring" style="--pct:82%"><div class="stat-num num" data-target="82" data-suffix="%">82%</div></div>
-            <div class="stat-lbl">expressed a need for a warmer, more supportive design that feels appropriate for the emotional context</div>
-          </div>
+  <section class="cs-section in">
+    <h3 class="cs-title">Key Findings</h3>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-ring">
+          <img src="../assets/covers/remember/ring-track.svg" alt="" aria-hidden="true">
+          <svg class="ring-fill" viewBox="0 0 137.241 137.241" aria-hidden="true"><circle cx="68.6203" cy="68.6203" r="61.76" fill="none" stroke="#FD7F41" stroke-width="13.72" stroke-linecap="round" stroke-dasharray="388.077" stroke-dashoffset="85.38" transform="rotate(-90 68.6203 68.6203)"/></svg>
+          <span class="stat-num">78%</span>
         </div>
+        <div class="stat-lbl">experienced confusion when trying to create a memorial page</div>
       </div>
-
-      <div class="subsection">
-        <h3>User Journey</h3>
-        <div class="journey-track">
-          <div class="journey-row old">
-            <div class="journey-row-label">Common user journey</div>
-            <div class="journey-steps">
-              <div class="journey-step"><div class="step-title">Discovery</div><p class="step-desc">Opens the app wanting to create a Memorial but interface is confusing.</p></div>
-              <div class="journey-step"><div class="step-title">Creating Memorial</div><p class="step-desc">Fills long forms with many required fields.</p></div>
-              <div class="journey-step"><div class="step-title">Inviting Family</div><p class="step-desc">Needs to add each person manually with email: complicated process.</p></div>
-              <div class="journey-step"><div class="step-title">Viewing Memories</div><p class="step-desc">Can't find where to see memories the family uploaded.</p></div>
-              <div class="journey-step"><div class="step-title">Adding Memory</div><p class="step-desc">Interface not intuitive, hard to understand how to upload photos.</p></div>
-            </div>
-          </div>
-          <div class="journey-row new">
-            <div class="journey-row-label">Desired user journey</div>
-            <div class="journey-steps">
-              <div class="journey-step"><div class="step-title">Discovery</div><p class="step-desc">Opens the app and sees a clear "Create Memorial" button with simple onboarding.</p></div>
-              <div class="journey-step"><div class="step-title">Creating Memorial</div><p class="step-desc">Simple, short form: only essential fields, warm and inviting design.</p></div>
-              <div class="journey-step"><div class="step-title">Inviting Family</div><p class="step-desc">Easy sharing via WhatsApp or link: just one click.</p></div>
-              <div class="journey-step"><div class="step-title">Viewing Memories</div><p class="step-desc">Clear, clean feed: sees all memories in one place.</p></div>
-              <div class="journey-step"><div class="step-title">Adding Memory</div><p class="step-desc">Large, prominent "+" button: simple, fast upload process.</p></div>
-            </div>
-          </div>
+      <div class="stat">
+        <div class="stat-ring">
+          <img src="../assets/covers/remember/ring-track.svg" alt="" aria-hidden="true">
+          <svg class="ring-fill" viewBox="0 0 137.241 137.241" aria-hidden="true"><circle cx="68.6203" cy="68.6203" r="61.76" fill="none" stroke="#FD7F41" stroke-width="13.72" stroke-linecap="round" stroke-dasharray="388.077" stroke-dashoffset="135.83" transform="rotate(-90 68.6203 68.6203)"/></svg>
+          <span class="stat-num">65%</span>
         </div>
+        <div class="stat-lbl">found it difficult to invite and coordinate with family members due to complicated sharing process</div>
       </div>
+      <div class="stat">
+        <div class="stat-ring">
+          <img src="../assets/covers/remember/ring-track.svg" alt="" aria-hidden="true">
+          <svg class="ring-fill" viewBox="0 0 137.241 137.241" aria-hidden="true"><circle cx="68.6203" cy="68.6203" r="61.76" fill="none" stroke="#FD7F41" stroke-width="13.72" stroke-linecap="round" stroke-dasharray="388.077" stroke-dashoffset="69.85" transform="rotate(-90 68.6203 68.6203)"/></svg>
+          <span class="stat-num">82%</span>
+        </div>
+        <div class="stat-lbl">expressed a need for a warmer, more supportive design that feels appropriate for the emotional context</div>
+      </div>
+    </div>
+  </section>
 
-      <div class="subsection">
-        <h3>User Persona</h3>
-        <div class="persona-card">
+  <section class="cs-section in">
+    <h3 class="cs-title">User Persona</h3>
+    <div class="persona-card">
+      <div class="persona-grid">
+        <div class="persona-left">
           <div class="persona-head">
-            <div class="persona-avatar">
-              <img src="https://framerusercontent.com/images/rGdMIOYuGSaOzY6qGeRDWZejkTw.png?width=528&height=528" alt="David Levy" loading="lazy">
-            </div>
-            <div class="persona-name">David Levy, 45</div>
+            <div class="persona-avatar"><img src="../assets/covers/remember/persona-avatar.png" alt="David Levy"></div>
+            <div class="persona-name">David<br>Levy,<span class="light"> 45</span></div>
           </div>
-
           <p class="persona-quote">&ldquo;My father passed away 8 months ago. I'm looking for a meaningful way to keep his memory alive and bring our scattered family together.&rdquo;</p>
-
           <div class="persona-meta">
-            <div class="persona-meta-item"><div class="lbl">Location</div><div class="val">Tel Aviv, Israel</div></div>
-            <div class="persona-meta-item"><div class="lbl">Job Title</div><div class="val">Software Engineer at a Tech Startup</div></div>
-            <div class="persona-meta-item"><div class="lbl">Tech Proficiency</div><div class="val">High</div></div>
-            <div class="persona-meta-item"><div class="lbl">Family Status</div><div class="val">Married + 3 children</div></div>
+            <p><span class="lbl">Location:</span> <span class="val">Tel Aviv, Israel</span></p>
+            <p><span class="lbl">Job Title:</span> <span class="val">Software Engineer at a Tech Startup</span></p>
+            <p><span class="lbl">Tech Proficiency:</span> <span class="val">High</span></p>
+            <p><span class="lbl">Family Status:</span><br><span class="val">Married + 3 children</span></p>
           </div>
-
-          <div style="margin-top:24px;">
-            <div class="persona-meta-item"><div class="lbl">Digital Tools</div></div>
-            <div class="persona-tools">
-              <span class="tag">WhatsApp</span>
-              <span class="tag">LinkedIn</span>
-              <span class="tag">Gmail</span>
-              <span class="tag">Instagram</span>
-            </div>
+          <span class="persona-tools-label">Digital Tools:</span>
+          <div class="persona-tools">
+            <span class="tag"><img src="../assets/covers/remember/icon-whatsapp.svg" alt="">WhatsApp</span>
+            <span class="tag"><img src="../assets/covers/remember/icon-linkedin.svg" alt="">LinkedIn</span>
+            <span class="tag"><img src="../assets/covers/remember/icon-gmail.svg" alt="">Gmail</span>
+            <span class="tag"><img src="../assets/covers/remember/icon-instagram.svg" alt="">Instagram</span>
           </div>
-
-          <div class="trait-grid" style="margin-top:32px;padding-top:28px;border-top:1px solid var(--line);">
-            <div class="trait">
+        </div>
+        <div class="persona-right">
+          <div class="trait-col">
+            <div class="block">
               <h4>Goals</h4>
-              <ul>
-                <li>Preserve father's memories in one central, accessible place for the entire family.</li>
-                <li>Enable all family members to easily share photos, stories, and tributes.</li>
-                <li>Create a dignified digital memorial that feels personal and meaningful.</li>
-              </ul>
+              <p>Preserve father's memories in one central, accessible place for the entire family.</p>
+              <p>Enable all family members to easily share photos, stories, and tributes.</p>
+              <p>Create a dignified digital memorial that feels personal and meaningful.</p>
             </div>
-            <div class="trait">
+            <div class="block">
               <h4>Pain Points</h4>
-              <ul>
-                <li>Users struggled with confusing navigation, overwhelming required fields, complicated family invitations, and a cold technical design that lacked emotional support during vulnerable times.</li>
-              </ul>
+              <p>Users struggled with confusing navigation, overwhelming required fields, complicated family invitations, and a cold technical design that lacked emotional support during vulnerable times.</p>
             </div>
-            <div class="trait">
+          </div>
+          <div class="trait-col">
+            <div class="block">
               <h4>Motivations</h4>
-              <ul>
-                <li>Wants to honor his father's legacy in a modern, accessible way.</li>
-                <li>Needs a platform that brings the family together despite physical distance.</li>
-                <li>Values simplicity and ease-of-use during a vulnerable time.</li>
-              </ul>
+              <p>Wants to honor his father's legacy in a modern, accessible way.</p>
+              <p>Needs a platform that brings the family together despite physical distance.</p>
+              <p>Values simplicity and ease-of-use during a vulnerable time.</p>
             </div>
-            <div class="trait">
+            <div class="block">
               <h4>Behaviors</h4>
-              <ul>
-                <li>Uses smartphone 3-4 hours daily for work and personal communication.</li>
-                <li>Prefers intuitive interfaces that don't require learning curves.</li>
-                <li>Despite being tech-savvy, appreciates simple, clear design over complex features.</li>
-              </ul>
+              <p>Uses smartphone 3-4 hours daily for work and personal communication.</p>
+              <p>Prefers intuitive interfaces that don't require learning curves.</p>
+              <p>Despite being tech-savvy, appreciates simple, clear design over complex features.</p>
             </div>
           </div>
         </div>
@@ -410,185 +491,384 @@
     </div>
   </section>
 
-  <section class="cs-section tight in">
-    <div class="wrap cs-quote">
-      <p>I was already dealing with grief, and then the platform added frustration on top of it. I just wanted something easy and warm that would help, not make things harder.</p>
-    </div>
-  </section>
-
   <section class="cs-section in">
-    <div class="wrap">
-      <div class="cs-label">What did we research?</div>
-      <div class="research-grid">
-        <div class="research-item single">
-          <div class="rt">Memorial Platforms</div>
-          <div class="imgs"><img src="https://framerusercontent.com/images/j4ljFeHlCqjARH1PzagUJJOSoDk.png?width=1204&height=152" alt="Memorial platforms competitive research" loading="lazy"></div>
-        </div>
-        <div class="research-item">
-          <div class="rt">No-Code Design Platforms</div>
-          <div class="imgs">
-            <img src="https://framerusercontent.com/images/4nxAtauZWqFGVEuJhozKXiTK1M.png?width=225&height=225" alt="No-code design platform reference" loading="lazy">
-            <img src="https://framerusercontent.com/images/DpiFGyjsIPlpEcnpAcy78pfSxMU.png?width=225&height=225" alt="No-code design platform reference" loading="lazy">
-          </div>
-        </div>
-        <div class="research-item single">
-          <div class="rt">Social Media Platforms</div>
-          <div class="imgs"><img src="https://framerusercontent.com/images/bw9VSLjJN2JCmlx0YxdXxspEL4.png?width=404&height=165" alt="Social media platform research" loading="lazy"></div>
-        </div>
-        <div class="research-item">
-          <div class="rt">Storytelling Platforms</div>
-          <div class="imgs">
-            <img src="https://framerusercontent.com/images/wl6QYFG3GXZTCdyHpg6JudkU7KM.png?width=225&height=225" alt="Storytelling platform reference" loading="lazy">
-            <img src="https://framerusercontent.com/images/bHqazSJBVbi3ifJkfARkWX7nQk.png?width=431&height=117" alt="Storytelling platform reference" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cs-section tight in">
-    <div class="wrap">
-      <div class="cs-goal">
-        <div class="cs-label">Goal</div>
-        <p>Redesign Remember's memorial platform to create a simple, intuitive, and emotionally supportive experience that enables families to preserve and share memories of loved ones without added stress during vulnerable times.</p>
+    <div class="cs-quote">
+      <div class="cs-quote-inner">
+        <p><img class="quote-mark start" src="../assets/covers/remember/quote-mark.svg" alt="" aria-hidden="true">I was already dealing with grief, and then the platform added frustration on top of it. I just wanted something easy and warm that would help, not make things harder<img class="quote-mark end" src="../assets/covers/remember/quote-mark.svg" alt="" aria-hidden="true"></p>
       </div>
     </div>
   </section>
 
   <section class="cs-section in">
-    <div class="wrap">
-      <div class="cs-label">Takeaways</div>
-      <div class="takeaway-grid">
-        <div class="takeaway"><span class="tnum">01</span><div><h4>Emotional Design</h4><p>Warm colors and supportive language create comfort during grief.</p></div></div>
-        <div class="takeaway"><span class="tnum">02</span><div><h4>Progressive Disclosure</h4><p>Show only essential fields first to reduce overwhelm.</p></div></div>
-        <div class="takeaway"><span class="tnum">03</span><div><h4>One-Click Sharing</h4><p>WhatsApp integration made family invitations effortless.</p></div></div>
-        <div class="takeaway"><span class="tnum">04</span><div><h4>Clear Hierarchy</h4><p>Prominent CTAs guide users without confusion.</p></div></div>
-        <div class="takeaway"><span class="tnum">05</span><div><h4>Empathetic Testing</h4><p>Sensitive topics require careful, patient user research.</p></div></div>
-        <div class="takeaway"><span class="tnum">06</span><div><h4>Balance Form &amp; Function</h4><p>Memorial pages must feel personal yet maintain usability.</p></div></div>
+    <h3 class="cs-title">User Journey</h3>
+    <div class="journey-track">
+      <div class="journey-row">
+        <div class="journey-row-label">Common user journey:</div>
+        <div class="journey-steps">
+          <div class="journey-steps-col"><span class="journey-step-label">Discovery</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Opens the app wanting to create a Memorial but interface is confusing</p></div>
+              <span class="emoji">🤔</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Creating Memorial</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Fills long forms with many required fields</p></div>
+              <span class="emoji">😟</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Inviting Family</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Needs to add each person manually with email - complicated process</p></div>
+              <span class="emoji">😣</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Viewing Memories</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Can't find where to see memories the family uploaded</p></div>
+              <span class="emoji">😤</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Adding Memory</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Interface not intuitive, hard to understand how to upload photos</p></div>
+              <span class="emoji">😞</span>
+            </div>
+          </div>
+        </div>
       </div>
+      <div class="journey-row">
+        <div class="journey-row-label">Desired user journey:</div>
+        <div class="journey-steps">
+          <div class="journey-steps-col"><span class="journey-step-label">Discovery</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Opens the app and sees clear "Create Memorial" button with simple onboarding</p></div>
+              <span class="emoji">😊</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Creating Memorial</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Simple short form - only essential fields, warm inviting design</p></div>
+              <span class="emoji">😌</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Inviting Family</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Easy sharing via WhatsApp or link - one click</p></div>
+              <span class="emoji">😃</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Viewing Memories</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Clear and clean feed - sees all memories in one place</p></div>
+              <span class="emoji">😍</span>
+            </div>
+          </div>
+          <div class="journey-steps-col"><span class="journey-step-label">Adding Memory</span>
+            <div class="journey-card"><img class="frame" src="../assets/covers/remember/journey-card-bg.svg" alt="">
+              <div class="journey-card-content"><p>Large prominent + button, simple and fast upload process</p></div>
+              <span class="emoji">❤️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section in">
+    <h3 class="cs-title">What did we research?</h3>
+    <div class="research-grid">
+      <div class="research-item">
+        <div class="rt">Memorial Platforms</div>
+        <div class="imgs">
+          <img src="../assets/covers/remember/research-memorial-logo.svg" alt="Memorial platform logo">
+          <img src="../assets/covers/remember/research-online-tribute.png" alt="Online tribute platform">
+        </div>
+      </div>
+      <div class="research-item">
+        <div class="rt">No-Code Design Platforms</div>
+        <div class="imgs">
+          <img src="../assets/covers/remember/research-nocode-1.png" alt="No-code design platform">
+          <img src="../assets/covers/remember/research-nocode-2.png" alt="No-code design platform">
+        </div>
+      </div>
+      <div class="research-item">
+        <div class="rt">Social Media Platforms</div>
+        <div class="imgs">
+          <img src="../assets/covers/remember/research-instagram-logo.svg" alt="Instagram">
+          <img src="../assets/covers/remember/research-social-2.png" alt="Social media platform">
+        </div>
+      </div>
+      <div class="research-item">
+        <div class="rt">Storytelling Platforms</div>
+        <div class="imgs">
+          <img src="../assets/covers/remember/research-story-1.png" alt="Storytelling platform">
+          <img src="../assets/covers/remember/research-story-2.png" alt="Storytelling platform">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section tight in">
+    <div class="cs-goal">
+      <div class="cs-eyebrow">Goal:</div>
+      <p>Redesign Remember's memorial platform to create a simple, intuitive, and emotionally supportive experience that enables families to preserve and share memories of loved ones without added stress during vulnerable times.</p>
+    </div>
+  </section>
+
+  <section class="cs-section in">
+    <h3 class="cs-title">Takeaways</h3>
+    <div class="takeaway-grid">
+      <div class="takeaway"><span class="tnum">01</span><h4>Emotional Design</h4><p>Warm colors and supportive language create comfort during grief.</p></div>
+      <div class="takeaway"><span class="tnum">02</span><h4>Progressive Disclosure</h4><p>Show only essential fields first to reduce overwhelm.</p></div>
+      <div class="takeaway"><span class="tnum">03</span><h4>One-Click Sharing</h4><p>WhatsApp integration made family invitations effortless.</p></div>
+      <div class="takeaway"><span class="tnum">04</span><h4>Clear Hierarchy</h4><p>Prominent CTAs guide users without confusion.</p></div>
+      <div class="takeaway"><span class="tnum">05</span><h4>Empathetic Testing</h4><p>Sensitive topics require careful, patient user research.</p></div>
+      <div class="takeaway"><span class="tnum">06</span><h4>Balance Form &amp; Function</h4><p>Memorial pages must feel personal yet maintain usability.</p></div>
     </div>
   </section>
 
   <section class="cs-section in" id="solutions">
-    <div class="wrap">
-      <div class="cs-label">Solutions</div>
-
-      <div class="subsection">
-        <h3>Wireframes</h3>
-        <div class="media flat"><img src="https://framerusercontent.com/images/93k6gHgHM4nCNetazatiglttQPE.png?width=2144&height=711" alt="Remember wireframes" loading="lazy"></div>
-      </div>
-
-      <div class="subsection">
-        <h3>UI Concept</h3>
-        <div class="cs-grid cols-2">
-          <div class="media flat"><img src="https://framerusercontent.com/images/8z84pZSAE6MxsOJ6SV9QUe0ZIyc.png?width=1325&height=728" alt="Inspiration board for the Remember redesign" loading="lazy"></div>
-          <ul class="spec-list">
-            <li><span class="spec-num">01</span><div><h4>Values-Driven Design</h4><p>Hope, memory, and pain shape the emotional depth of the design.</p></div></li>
-            <li><span class="spec-num">02</span><div><h4>Symbolic Colors</h4><p>Deep blue, light accents, and orange represent hope, creating a calming yet optimistic atmosphere.</p></div></li>
-            <li><span class="spec-num">03</span><div><h4>Optimistic Lighting</h4><p>The blend of orange and blue lighting evokes a sense of hope and resilience.</p></div></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>Design System</h3>
-        <div class="media flat"><img src="https://framerusercontent.com/images/hBwPpEJwUHzJE4znzRg5soS8drI.png?width=2329&height=482" alt="Remember design system: color palette" loading="lazy"></div>
-      </div>
-
-      <div class="subsection">
-        <h3>Homepage</h3>
-        <p class="cs-body" style="margin-top:0;">The welcome screen sets a warm, comforting tone immediately using soft gradients in orange and blue to create hope and peace, avoiding the harsh technical feel of the previous version.</p>
-        <div class="cs-grid cols-2" style="margin-top:32px;align-items:center;">
-          <div class="media" style="max-width:320px;"><img src="https://framerusercontent.com/images/lZG7SLOnRWRPSU8uJJ0i8fMPDQ.png?width=718&height=1296" alt="Remember homepage mobile mockup" loading="lazy"></div>
-          <ul class="spec-list">
-            <li><span class="spec-num">01</span><div><h4>Clear Action</h4><p>Large, clear "Get Started" button: no confusion about next steps.</p></div></li>
-            <li><span class="spec-num">02</span><div><h4>Load Reduction</h4><p>Minimal text to avoid overwhelming users during vulnerable times.</p></div></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>Creating Memorial Pages</h3>
-        <p class="cs-body" style="margin-top:0;">A comprehensive interface with fixed header displaying name/image, interactive family tree, multimedia sections (videos, gallery, stories), favorites for cherished memories, and hobby documentation. Side menu provides quick access to all actions, creating a respectful digital remembrance experience.</p>
-        <div class="media-row two" style="margin-top:28px;">
-          <div class="media flat"><img src="https://framerusercontent.com/images/k9HSPAAuF2EzMaHLGWQcAnqGE.png?width=2272&height=1454" alt="Memorial page screen: desktop view 1" loading="lazy"></div>
-          <div class="media flat"><img src="https://framerusercontent.com/images/7a7jCQdYT6DhLREodF2Jc8E7Cgs.png?width=1754&height=1447" alt="Memorial page screen: desktop view 2" loading="lazy"></div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>Store</h3>
-        <p class="cs-body" style="margin-top:0;">A marketplace for memorial-related products and services, featuring candles, flowers, and personalized items for digital and physical tributes. The interface emphasizes emotional connection through curated offerings while maintaining a respectful, commerce-enabled experience for families seeking meaningful ways to honor their loved ones.</p>
-        <div class="cs-grid cols-2" style="margin-top:32px;align-items:center;">
-          <div class="media" style="max-width:320px;"><img src="https://framerusercontent.com/images/l2dFjR2Vo1R0UB2hG5PizOCSUk.png?width=716&height=1293" alt="Store section mobile mockup" loading="lazy"></div>
-          <ul class="spec-list">
-            <li><span class="spec-num">01</span><div><h4>Store Features Summary</h4><p>Intuitive category navigation with compact thumbnails and prominent pricing hierarchy for seamless product browsing experience.</p></div></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>Account</h3>
-        <p class="cs-body" style="margin-top:0;">The Account section provides users with complete control over their profile and settings. The intuitive interface manages personal details, notifications, and backup preferences while maintaining visual consistency and clear hierarchy for seamless navigation.</p>
-
-        <div class="screen-grid" style="margin-top:40px;">
-          <div class="screen-item">
-            <div class="media"><img src="https://framerusercontent.com/images/FbNTzlL22ZSqal28ohCHdUl6788.png?width=492&height=1104" alt="Pages Created screen" loading="lazy"></div>
-            <div class="screen-captions">
-              <div class="screen-caption"><h4>Effortless Page Filtering</h4><p>A filtering option makes finding specific pages quick and simple.</p></div>
-              <div class="screen-caption"><h4>Centralized Page Editing</h4><p>All editing options are conveniently located in one place on the page.</p></div>
-            </div>
-          </div>
-          <div class="screen-item">
-            <div class="media"><img src="https://framerusercontent.com/images/id4VJSfY3xywM8Lg0zyXptkNQ.png?width=492&height=1104" alt="Activity and analytics screen" loading="lazy"></div>
-            <div class="screen-captions">
-              <div class="screen-caption"><h4>Analytics Overview</h4><p>Review and analysis of views, flowers, and candles with the option of graph display.</p></div>
-            </div>
-          </div>
-          <div class="screen-item">
-            <div class="media"><img src="https://framerusercontent.com/images/hy8gvYTPonD5JrcOdQupym3oIzE.png?width=246&height=552" alt="Approve stories screen" loading="lazy"></div>
-            <div class="screen-captions">
-              <div class="screen-caption"><h4>View Stories Needing Approval</h4><p>All stories requiring approval are displayed in one place, with expandable drawers for easy reading.</p></div>
-              <div class="screen-caption"><h4>Instant Approval or Rejection</h4><p>Approving or rejecting stories written about the deceased, with the option to contact the sender.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>Public Memorial Page</h3>
-        <p class="cs-body" style="margin-top:0;">The page every visitor sees balances a clear information hierarchy with warmth, presenting Remember's strengths first, then building trust through the founder's own story.</p>
-
-        <div class="screen-grid cols-2" style="margin-top:40px;">
-          <div class="screen-item">
-            <div class="media"><img src="https://framerusercontent.com/images/9c58lxAxkvbqROAaee8P32Ggg.jpg?width=246&height=535" alt="Public memorial page, visitor view 1" loading="lazy"></div>
-            <div class="screen-captions">
-              <div class="screen-caption"><h4>Clear Information Hierarchy</h4><p>Presenting Remember's strengths and differentiation first, in a clear and illuminating manner.</p></div>
-            </div>
-          </div>
-          <div class="screen-item">
-            <div class="media"><img src="https://framerusercontent.com/images/FMCvq94VVTqnKyr4Nyg1bAriU.png?width=246&height=535" alt="Public memorial page, visitor view 2" loading="lazy"></div>
-            <div class="screen-captions">
-              <div class="screen-caption"><h4>Trust &amp; Explanation</h4><p>A clear, organized explanation of the platform's value, including the founder's personal story, followed by a call-to-action after each function.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <a class="cta-btn" href="https://www.figma.com/proto/bSoBIxSXBShzFwnbNFXZBv/Remember?page-id=4051%3A15238&node-id=4275-33703&p=f&viewport=16787%2C5738%2C1&t=l8G1l9ABU740bWdi-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4275%3A33703" target="_blank" rel="noopener">
-        Try it yourself
-        <span aria-hidden="true">↗</span>
-      </a>
+    <div class="cs-eyebrow">Solutions</div>
+    <div class="cs-card" style="margin-top:32px;">
+      <h3 class="cs-title">Wireframes</h3>
+      <div class="media" style="margin-top:24px;"><img src="../assets/covers/remember/wireframes.png" alt="Remember wireframes" loading="lazy"></div>
     </div>
+
+    <div class="subsection">
+      <h3 class="cs-title">UI Concept</h3>
+      <p style="font-size:18px;font-weight:600;color:var(--navy);opacity:.85;">Inspiration Board</p>
+      <div class="inspo-grid">
+        <div class="inspo-tiles">
+          <img src="../assets/covers/remember/inspo-1.png" alt="Inspiration board image" loading="lazy">
+          <img src="../assets/covers/remember/inspo-2.jpg" alt="Inspiration board image" loading="lazy">
+          <img src="../assets/covers/remember/inspo-3.jpg" alt="Inspiration board image" loading="lazy">
+          <img src="../assets/covers/remember/inspo-4.jpg" alt="Inspiration board image" loading="lazy">
+          <img src="../assets/covers/remember/inspo-5.jpg" alt="Inspiration board image" loading="lazy">
+          <img src="../assets/covers/remember/inspo-6.jpg" alt="Inspiration board image" loading="lazy">
+        </div>
+        <div class="inspo-notes">
+          <div class="inspo-note"><img src="../assets/covers/remember/bullet-dot.svg" alt=""><div><h4>Values-Driven Design</h4><p>Hope, memory, and pain shape the emotional depth of the design.</p></div></div>
+          <div class="inspo-note"><img src="../assets/covers/remember/bullet-dot.svg" alt=""><div><h4>Symbolic Colors</h4><p>Deep blue, light accents, and orange represent hope, creating a calming yet optimistic atmosphere.</p></div></div>
+          <div class="inspo-note"><img src="../assets/covers/remember/bullet-dot.svg" alt=""><div><h4>Optimistic Lighting</h4><p>The blend of orange and blue lighting evokes a sense of hope and Resilience.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="cs-eyebrow">Design System</div>
+      <div class="ds-grid">
+        <div class="ds-col">
+          <h4>Typography</h4>
+          <div class="ds-type-row"><span class="b">Bold</span><span class="sb">Semibold</span><span class="r">Regular</span></div>
+          <p class="ds-wordmark">Poppins</p>
+          <div class="ds-type-labels"><span>Heading 40px</span><span>Subheading 32px</span><span>Body 16px</span></div>
+        </div>
+        <div class="ds-col">
+          <h4>Icons</h4>
+          <div class="ds-icons">
+            <img src="../assets/covers/remember/icon-graduation.svg" alt="">
+            <img src="../assets/covers/remember/icon-airplane.svg" alt="">
+            <img src="../assets/covers/remember/icon-fingerprint.svg" alt="">
+            <img src="../assets/covers/remember/icon-crown.svg" alt="">
+            <img src="../assets/covers/remember/icon-books.svg" alt="">
+            <img src="../assets/covers/remember/icon-palette.svg" alt="">
+            <img src="../assets/covers/remember/icon-certificate.svg" alt="">
+            <img src="../assets/covers/remember/icon-shield.svg" alt="">
+            <img src="../assets/covers/remember/icon-brush.svg" alt="">
+            <img src="../assets/covers/remember/icon-heart.svg" alt="">
+            <img src="../assets/covers/remember/icon-medal.svg" alt="">
+            <img src="../assets/covers/remember/icon-star-david.svg" alt="">
+            <img src="../assets/covers/remember/icon-trophy.svg" alt="">
+            <img src="../assets/covers/remember/icon-briefcase.svg" alt="">
+            <img src="../assets/covers/remember/icon-medal-star.svg" alt="">
+          </div>
+        </div>
+        <div class="ds-col">
+          <h4>Colors</h4>
+          <div class="ds-swatches">
+            <div class="ds-swatch" style="background:#ED7352;">ED7352</div>
+            <div class="ds-swatch" style="background:#0B2852;">0B2852</div>
+            <div class="ds-swatch light" style="background:#F0F3FA;">F0F3FA</div>
+          </div>
+        </div>
+        <div class="ds-col ds-visual">
+          <h4 style="text-align:center;">Visual Language</h4>
+          <img src="../assets/covers/remember/visual-language.svg" alt="Visual language moodboard">
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection cs-card homepage-card">
+      <div class="homepage-figure">
+        <div style="max-width:507px;">
+          <h3 class="cs-title">Homepage</h3>
+          <p class="cs-body" style="max-width:none;">The welcome screen sets a warm, comforting tone immediately using soft gradients in orange and blue to create hope and peace, avoiding the harsh technical feel of the previous version.</p>
+        </div>
+        <div class="homepage-visual">
+          <div class="homepage-pair">
+            <div class="cmp-note flow"><h4>Load Reduction</h4><p>Minimal text to avoid overwhelming users during vulnerable times</p></div>
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-load-reduction.svg" alt="" style="transform:scaleX(-1);">
+          </div>
+          <div class="phone-mock-flow"><img src="../assets/covers/remember/homepage-mobile.png" alt="Remember homepage mobile mockup" loading="lazy"></div>
+          <div class="homepage-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-get-started.svg" alt="">
+            <div class="cmp-note flow"><h4>Clear Action</h4><p>Large, clear "Get Started" button - no confusion about next steps</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection cs-card">
+      <h3 class="cs-title">Creating Memorial Pages</h3>
+      <p class="cs-body" style="max-width:none;">A comprehensive interface with fixed header displaying name/image, interactive family tree, multimedia sections (videos, gallery, stories), favorites for cherished memories, and hobby documentation. Side menu provides quick access to all actions, creating a respectful digital remembrance experience.</p>
+      <div class="composed-grid">
+      <div class="memorial-figure-row">
+        <div class="phone-group">
+        <div class="memorial-notes-col" style="grid-row:1;grid-column:1;">
+          <div class="flow-pair">
+            <div class="cmp-note flow"><h4>Real-Time WYSIWYG Preview</h4><p>Instant visual feedback, eliminating the need for separate preview screens.</p></div>
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-28.svg" alt="" style="transform:scaleX(-1);">
+          </div>
+          <div class="flow-pair">
+            <div class="cmp-note flow"><h4>AI-Assisted Content Creation</h4><p>AI support for generating content in challenging sections.</p></div>
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-64.svg" alt="" style="transform:scaleX(-1);">
+          </div>
+        </div>
+        <div class="memorial-phone-col" style="grid-row:1;grid-column:2;">
+          <span class="cmp-caption flow">Before creating the memory page</span>
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/memorial-mobile-1.png" alt="Memorial page before creation" loading="lazy"></div>
+        </div>
+        </div>
+        <div class="phone-group">
+        <div class="memorial-phone-col" style="grid-row:1;grid-column:3;">
+          <span class="cmp-caption flow">Perfect memory page after completing its creation</span>
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/memorial-daf-1.png" alt="Perfect memorial page" loading="lazy"></div>
+        </div>
+        <div class="memorial-notes-col" style="grid-row:1;grid-column:4;">
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-27.svg" alt="">
+            <div class="cmp-note flow"><h4>Large Image Space for Emotional Connection</h4><p>A prominent image area to foster connection and evoke emotion.</p></div>
+          </div>
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-27.svg" alt="">
+            <div class="cmp-note flow"><h4>Song Playback</h4><p>Option to play a song upon entering the Memorial page.</p></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="memorial-figure-row">
+        <div class="memorial-notes-col" style="grid-row:2;grid-column:1;">
+          <div class="flow-pair">
+            <div class="cmp-note flow"><h4>Family Tree Integration</h4><p>Interactive family tree with image support for a personalized touch.</p></div>
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-28.svg" alt="" style="transform:scaleX(-1);">
+          </div>
+        </div>
+        <div class="memorial-phone-col" style="grid-row:2;grid-column:2;">
+          <span class="cmp-caption flow">Before creating the memory page</span>
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/memorial-mobile-4.png" alt="Memorial page before creation" loading="lazy"></div>
+        </div>
+        <div class="memorial-phone-col" style="grid-row:2;grid-column:3;">
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/memorial-daf-2.png" alt="Perfect memorial page" loading="lazy"></div>
+          <span class="cmp-caption flow">Perfect memory page after completing its creation</span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="subsection cs-card">
+      <h3 class="cs-title">Store</h3>
+      <p class="cs-body" style="max-width:none;">Store Section A marketplace for memorial-related products and services, featuring candles, flowers, and personalized items for digital and physical tributes. The interface emphasizes emotional connection through curated offerings while maintaining a respectful, commerce-enabled experience for families seeking meaningful ways to honor their loved ones.</p>
+      <div class="homepage-visual" style="margin-top:40px;">
+        <div class="flow-pair">
+          <div class="cmp-note flow"><h4>Store Features Summary</h4><p>Intuitive category navigation with compact thumbnails and prominent pricing hierarchy for seamless product browsing experience.</p></div>
+          <img class="flow-arrow" src="../assets/covers/remember/arrow-40.svg" alt="" style="transform:scaleX(-1);">
+        </div>
+        <div class="phone-mock-flow"><img src="../assets/covers/remember/store-mobile.png" alt="Store section mobile mockup" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="subsection cs-card">
+      <h3 class="cs-title">Account</h3>
+      <p class="cs-body" style="max-width:none;">The Account section provides users with complete control over their profile and settings. The intuitive interface manages personal details, notifications, and backup preferences while maintaining visual consistency and clear hierarchy for seamless navigation.</p>
+      <div class="composed-grid">
+      <div class="memorial-figure-row">
+        <div class="memorial-phone-col" style="grid-row:1;grid-column:2;">
+          <div class="phone-mock-flow pair-scale acct-ratio"><img src="../assets/covers/remember/account-mobile-pages.png" alt="Pages created screen" loading="lazy"></div>
+        </div>
+        <div class="memorial-notes-col" style="grid-row:1;grid-column:3;">
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-50.svg" alt="">
+            <div class="cmp-note flow"><h4>Effortless Page Filtering</h4><p>A filtering option makes finding specific pages quick and simple.</p></div>
+          </div>
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-50.svg" alt="">
+            <div class="cmp-note flow"><h4>Centralized Page Editing</h4><p>All editing options are conveniently located in one place on the page.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="memorial-figure-row">
+        <div class="phone-group">
+        <div class="memorial-notes-col" style="grid-row:2;grid-column:1;">
+          <div class="flow-pair">
+            <div class="cmp-note flow"><h4>Analytics Overview</h4><p>Review and analysis of views, flowers, and candles with the option of graph display.</p></div>
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-60.svg" alt="" style="transform:scaleX(-1);">
+          </div>
+        </div>
+        <div class="memorial-phone-col" style="grid-row:2;grid-column:2;">
+          <div class="phone-mock-flow pair-scale acct-ratio"><img src="../assets/covers/remember/account-mobile-analytics.png" alt="Analytics screen" loading="lazy"></div>
+        </div>
+        </div>
+        <div class="phone-group">
+        <div class="memorial-phone-col" style="grid-row:2;grid-column:3;">
+          <div class="phone-mock-flow pair-scale acct-ratio"><img src="../assets/covers/remember/account-mobile-stories.png" alt="Approve stories screen" loading="lazy"></div>
+        </div>
+        <div class="memorial-notes-col" style="grid-row:2;grid-column:4;">
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-54.svg" alt="">
+            <div class="cmp-note flow"><h4>View Stories Needing Approval</h4><p>All stories requiring approval are displayed in one place, with expandable drawers for easy reading.</p></div>
+          </div>
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-54.svg" alt="">
+            <div class="cmp-note flow"><h4>Instant Approval or Rejection</h4><p>Approving or rejecting stories written about the deceased, with the option to contact the sender.</p></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="subsection cs-card">
+      <h3 class="cs-title">Confessions and explanation</h3>
+      <p class="cs-body" style="max-width:none;">Explanation of the website's functions and simplification of the tremendous value the platform offers in a clear and highly organized manner. Creating credibility and emotional connection by showcasing the Remember team and the founder sharing her personal story that led her to initiate the establishment of this platform. A call-to-action button after each platform function.</p>
+      <div class="memorial-figure-row" style="margin-top:40px;">
+        <div class="memorial-phone-col">
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/confessions-mobile-1.png" alt="Public memorial page explanation, view 1" loading="lazy"></div>
+        </div>
+        <div class="memorial-phone-col">
+          <div class="phone-mock-flow pair-scale"><img src="../assets/covers/remember/confessions-mobile-2.png" alt="Public memorial page explanation, view 2" loading="lazy"></div>
+        </div>
+        <div class="memorial-notes-col">
+          <div class="flow-pair">
+            <img class="flow-arrow" src="../assets/covers/remember/arrow-66.svg" alt="">
+            <div class="cmp-note flow"><h4>Maintaining proper hierarchy in information accessibility</h4><p>first presenting Remember's strengths and differentiation in a clear and illuminating manner.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="cta-btn" href="https://www.figma.com/proto/bSoBIxSXBShzFwnbNFXZBv/Remember?page-id=4051%3A15238&node-id=4275-33703&p=f&viewport=16787%2C5738%2C1&t=l8G1l9ABU740bWdi-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4275%3A33703" target="_blank" rel="noopener">
+      Try it yourself
+      <span aria-hidden="true">↗</span>
+    </a>
   </section>
 
+  </div>
+
   <section class="cs-section tight in">
-    <div class="wrap">
-      <div class="next-panel">
-        <div class="lbl">Keep exploring</div>
-        <h3>Back to all projects</h3>
-        <a class="go-link" href="../index.html#work">View more work <span aria-hidden="true">↗</span></a>
-      </div>
+    <div class="next-panel">
+      <h3>Next project</h3>
+      <a class="go-link" href="../index.html#work">Name project <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -609,37 +889,11 @@
     });
   }
 
-  document.querySelectorAll(".stat-num").forEach(el=>{
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix || "";
-    el.dataset.target = target;
-    el.dataset.suffix = suffix;
-  });
-
-  function animateCount(el){
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix;
-    if(reduce || isNaN(target) || target <= 1){ return; }
-    const duration = 900;
-    const start = performance.now();
-    function tick(now){
-      const p = Math.min((now - start) / duration, 1);
-      const val = Math.round(1 + p * (target - 1));
-      el.textContent = val + suffix;
-      if(p < 1){ requestAnimationFrame(tick); }
-      else { el.textContent = target + suffix; }
-    }
-    requestAnimationFrame(tick);
-  }
-
-  document.querySelectorAll(".stat").forEach(stat=>{
-    const numEl = stat.querySelector(".stat-num");
-    if(!numEl) return;
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ animateCount(numEl); io.unobserve(e.target); } });
-    },{threshold:0.4});
-    io.observe(stat);
-  });
+  const sections = document.querySelectorAll(".cs-section");
+  const sectionIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); sectionIO.unobserve(e.target); } });
+  },{threshold:0.12});
+  sections.forEach(s=>{ if(!s.classList.contains("in")) sectionIO.observe(s); });
 </script>
 </body>
 </html>
