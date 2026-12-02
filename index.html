@@ -129,6 +129,13 @@
   .fig-check{width:0.921em;height:0.898em;}
   .fig-check img{width:1.132em;height:1.114em;left:-0.1033em;top:-0.0674em;}
 
+  /* on large screens, scale the hero up to fill the opening frame */
+  @media (min-width:1440px){
+    .hero{min-height:calc(100vh - 68px);display:flex;align-items:center;}
+    .hero .wrap{max-width:1450px;}
+    .fig-headline{transform:scale(1.16);transform-origin:center;margin:44px auto;}
+  }
+
   /* reveal animation */
   .rise{opacity:0;transform:translateY(18px);}
   .in .rise{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
@@ -137,7 +144,7 @@
   /* section frame */
   .section{padding:28px 0;}
   #work{padding-bottom:120px;}
-  .sec-label{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,9.2vw,130px);letter-spacing:-0.01em;text-align:center;color:#FD7F41;padding:24px 0 36px;}
+  .sec-label{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,4.6vw,64px);letter-spacing:-0.01em;text-align:center;color:#FD7F41;padding:24px 0 36px;}
 
   /* work list */
   .work{list-style:none;display:flex;flex-direction:column;gap:28px;}
