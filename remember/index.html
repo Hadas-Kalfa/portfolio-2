@@ -99,7 +99,6 @@
 
   /* hero — matches Figma node 2881:11864 exactly: 1440x813, bg #487492, blurred glow ellipse, hero text/image at 1440px desktop */
   .remember-hero{position:relative;overflow:hidden;padding:48px 24px 40px;}
-  .remember-hero-glow{position:absolute;pointer-events:none;width:387px;height:398px;}
   .remember-hero-inner{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:40px;max-width:1200px;margin:0 auto;}
   .remember-hero-text{width:100%;max-width:512px;flex:none;display:flex;flex-direction:column;}
   .remember-hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,7vw,55.017px);line-height:1.1;letter-spacing:-0.02em;color:var(--navy);}
@@ -112,7 +111,6 @@
   .remember-hero-media img{width:100%;height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2)) drop-shadow(0 4px 4px rgba(0,0,0,.169)) drop-shadow(0 -1px 14.4px rgba(0,0,0,.102)) drop-shadow(0 1px 8.2px rgba(0,0,0,.102)) drop-shadow(0 4px 13.5px rgba(0,0,0,.051));}
   @media (min-width:1280px){
     .remember-hero{padding:126px 0 87px;}
-    .remember-hero-glow{left:835px;top:59px;}
     .remember-hero-inner{flex-direction:row;align-items:flex-end;gap:164px;padding-left:0;}
     .remember-hero-text{width:512px;height:488px;justify-content:space-between;}
     .remember-hero-meta{margin-top:0;}
@@ -361,7 +359,6 @@
 </nav>
 
 <header class="remember-hero">
-  <img class="remember-hero-glow" src="../assets/covers/remember/hero-glow.svg" alt="" aria-hidden="true" width="387" height="398">
   <div class="remember-hero-inner">
     <div class="remember-hero-text">
       <div>
