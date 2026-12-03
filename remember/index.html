@@ -894,6 +894,33 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); sectionIO.unobserve(e.target); } });
   },{threshold:0.12});
   sections.forEach(s=>{ if(!s.classList.contains("in")) sectionIO.observe(s); });
+
+  const statRings = document.querySelectorAll(".stat-ring");
+  if(!reduce && statRings.length){
+    const animateRing = (ring)=>{
+      const numEl = ring.querySelector(".stat-num");
+      const circle = ring.querySelector(".ring-fill circle");
+      const target = parseInt(numEl.textContent, 10);
+      const circumference = parseFloat(circle.getAttribute("stroke-dasharray"));
+      const duration = 1400;
+      numEl.textContent = "0%";
+      circle.style.strokeDashoffset = circumference;
+      const start = performance.now();
+      const tick = (now)=>{
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(target * eased);
+        numEl.textContent = current + "%";
+        circle.style.strokeDashoffset = circumference * (1 - current / 100);
+        if(t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const ringIO = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ animateRing(e.target); ringIO.unobserve(e.target); } });
+    },{threshold:0.4});
+    statRings.forEach(r=>ringIO.observe(r));
+  }
 </script>
 </body>
 </html>
